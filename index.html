@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#06070a">
+    <meta name="description" content="Turn eight worlds in your hands. Explore planetary landmarks and compare the planets of our solar system in Orbital.">
+    <link rel="icon" href="/orbital.svg">
+    <link rel="preload" href="/globes/mars.webp" as="image">
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/style.css">
+    <title>Orbital — Solar System Explorer</title>
+  </head>
+  <body>
+    <div class="app">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <header>
+        <a class="brand" href="./" aria-label="Orbital home"><img src="/orbital.svg" alt="">Orbital</a>
+        <nav aria-label="Main">
+          <button id="explorer" aria-current="page">Explorer</button>
+          <button id="compare">Compare</button>
+          <button id="about">About</button>
+        </nav>
+        <div class="options">
+          <button id="labels" role="switch" aria-checked="true" aria-label="Landmark labels"><span>Labels</span><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><i></i></button>
+          <button id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></svg>
+          </button>
+        </div>
+      </header>
+      <main>
+        <section class="copy" aria-labelledby="name">
+          <div class="eyebrow" id="epithet"></div>
+          <h1 id="name" aria-live="polite"></h1>
+          <p id="intro"></p>
+          <dl class="stats">
+            <div>
+              <dt><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="m4 20 16-16"/></svg>Diameter</dt>
+              <dd id="diameter"></dd>
+            </div>
+            <div>
+              <dt><svg viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 1 1-2.5-8.5L21 8m0-6v6h-6M12 7v5l3 2"/></svg>Day length</dt>
+              <dd id="day"></dd>
+            </div>
+            <div>
+              <dt><svg viewBox="0 0 24 24"><path d="M20.9 14A9.1 9.1 0 1 1 10.1 3.1 8.2 8.2 0 0 0 20.9 14Z"/></svg>Moons</dt>
+              <dd id="moons"></dd>
+            </div>
+          </dl>
+          <button id="details" class="pill"><span></span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        </section>
+        <section class="scene" aria-label="Interactive globe">
+          <div class="halo"></div>
+          <svg class="orbits" viewBox="-800 -600 1600 1200" aria-hidden="true">
+            <g transform="rotate(-27)" stroke="currentColor" stroke-width=".7" fill="none">
+              <ellipse rx="691" ry="341"/>
+              <ellipse rx="828" ry="430" opacity=".54"/>
+              <g fill="currentColor" stroke="none">
+                <circle cx="-623" cy="147.5" r="3.5"/>
+                <circle cx="557" cy="-201.8" r="3.5"/>
+                <circle cx="271" cy="406.3" r="2.5"/>
+              </g>
+            </g>
+          </svg>
+          <div class="world">
+            <div class="sphere" role="slider" tabindex="0" aria-label="Globe rotation" aria-valuemin="0" aria-valuemax="360">
+              <img id="preview" draggable="false" alt="">
+              <canvas id="surface" hidden></canvas>
+            </div>
+            <div id="landmarks"></div>
+          </div>
+          <div class="drag-hint">
+            <svg viewBox="0 0 32 20"><path d="M11 16C5 15 2 13 2 10s5-6 14-6 14 3 14 6-4 5-10 6m-3-3 3 3-3 3"/></svg>
+            <span>Drag to rotate</span>
+          </div>
+          <button hidden id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset view</button>
+        </section>
+      </main>
+      <footer aria-label="Choose a planet">
+        <button class="arrow" id="prev" aria-label="Previous planet" title="Previous planet (←)"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <div id="planets"></div>
+        <button class="arrow" id="next" aria-label="Next planet" title="Next planet (→)"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </footer>
+    </div>
+    <dialog aria-labelledby="panel-title">
+      <div class="panel">
+        <button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+        <div id="panel-content"></div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
